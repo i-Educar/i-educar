@@ -23,8 +23,9 @@ class IdiarioSsoController extends Controller
         }
 
         $request->session()->put('login.destino', 'idiario');
+        $request->session()->save();
 
-        return redirect('/login');
+        return redirect('/login?destino=idiario');
     }
 
     public function entrar(): RedirectResponse

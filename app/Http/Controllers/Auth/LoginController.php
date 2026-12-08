@@ -59,6 +59,19 @@ class LoginController extends Controller
     }
 
     /**
+     * O clique no i-Diário chega como /login?destino=idiario.
+     * A marca fica na sessão antes da view, para o formulário sair em destaque.
+     */
+    public function showLoginForm(Request $request)
+    {
+        if ($request->query('destino') === 'idiario') {
+            $request->session()->put('login.destino', 'idiario');
+        }
+
+        return view('auth.login');
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function username()
@@ -103,7 +116,8 @@ class LoginController extends Controller
 
     protected function authenticated(Request $request, $user)
     {
-        $destinoIdiario = $request->session()->get('login.destino') === 'idiario';
+        $destinoIdiario = $request->session()->get('login.destino') === 'idiario'
+            || $request->input('destino') === 'idiario';
 
         // Descarta destino legado (ex.: /intranet/educar_index.php) salvo na sessão.
         $request->session()->forget('url.intended');

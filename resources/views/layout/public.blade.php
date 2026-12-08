@@ -67,11 +67,15 @@
     @endif
 
     @php
+        if (request()->query('destino') === 'idiario' && ! auth()->check()) {
+            session(['login.destino' => 'idiario']);
+        }
+        $loginDestinoIdiario = session('login.destino') === 'idiario';
         $loginAsideHtml = trim($__env->yieldContent('aside'));
         $loginTemAside = $loginAsideHtml !== '';
     @endphp
     <div class="login-shell{{ $loginTemAside ? ' login-shell--split' : '' }}">
-        <div id="login-form" class="box shadow{{ session('login.destino') === 'idiario' ? ' is-destino-idiario' : '' }}">
+        <div id="login-form" class="box shadow{{ $loginDestinoIdiario ? ' is-destino-idiario' : '' }}">
             @yield('content')
         </div>
 

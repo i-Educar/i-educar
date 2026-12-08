@@ -34,6 +34,9 @@
 
             <div class="login-actions">
                 <button id="form-login-submit" type="submit" class="submit">{{ session('login.destino') === 'idiario' ? 'Entrar no diário' : 'Entrar' }}</button>
+                @if(session('login.destino') === 'idiario')
+                    <input type="hidden" name="destino" value="idiario">
+                @endif
                 @if(View::exists('seguranca::partials.login-passkey'))
                     @include('seguranca::partials.login-passkey')
                 @endif
@@ -56,6 +59,36 @@
         @endif
 
     </form>
+
+    @if(session('login.destino') === 'idiario')
+        <style>
+            body.login-passkey-first #login-form.is-destino-idiario .login-form-kicker { display: inline-block !important; }
+            body.login-passkey-first #login-form.is-destino-idiario #form-login-submit { display: inline-flex !important; }
+        </style>
+        <script>
+            (function () {
+                var box = document.getElementById('login-form');
+                if (!box) return;
+                function restore() {
+                    var kicker = box.querySelector('.login-form-kicker');
+                    var h2 = box.querySelector('.login-form-head h2');
+                    var btn = document.getElementById('form-login-submit');
+                    if (kicker) {
+                        kicker.textContent = 'i-Diário';
+                        kicker.setAttribute('data-copy-orig', 'i-Diário');
+                    }
+                    if (h2) {
+                        h2.textContent = 'Entre para abrir o diário';
+                        h2.setAttribute('data-copy-orig', 'Entre para abrir o diário');
+                    }
+                    if (btn) btn.textContent = 'Entrar no diário';
+                }
+                restore();
+                setTimeout(restore, 0);
+                setTimeout(restore, 500);
+            })();
+        </script>
+    @endif
 
     <script>
         function showPassword() {

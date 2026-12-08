@@ -56,9 +56,11 @@ final class IdiarioPortal
             return url('/idiario/entrar');
         }
 
-        // Visitante: volta ao login do i-Educar. Depois da senha, o SSO abre o diário.
+        // Visitante: volta ao login do i-Educar, com o formulário em destaque.
+        // O query string marca o destino na mesma requisição — a sessão gravada
+        // em /idiario/pretender não sobrevive ao redirect em produção.
         if (! Auth::check() && self::url() !== null) {
-            return url('/idiario/pretender');
+            return url('/login?destino=idiario');
         }
 
         return self::url();
