@@ -7,7 +7,7 @@
         <p class="login-form-lead">
             @if(session('login.destino') === 'idiario')
                 Depois da matrícula e da senha, o acesso segue direto para o i-Diário, sem passar pelo painel.
-                <a href="{{ route('idiario.pretender', ['cancelar' => 1]) }}">Entrar no painel</a>
+                <a href="{{ url('/idiario/pretender?cancelar=1') }}">Entrar no painel</a>
             @else
                 Matrícula e senha dos servidores da rede municipal.
             @endif
